@@ -30,10 +30,78 @@
     });
   }
 
+  const floatingWhatsapp = document.querySelector(".floating-whatsapp");
+  const heroVisual = document.querySelector(".hero-visual");
+  const requestForm = document.querySelector(".request-form");
+  const footerBottom = document.querySelector(".footer-bottom");
+  const floatingOverlapTargets = [heroVisual, requestForm].filter(Boolean);
+  const mobileViewport = window.matchMedia("(max-width: 760px)");
+
+  if (floatingWhatsapp && floatingOverlapTargets.length) {
+    let updateScheduled = false;
+    const updateFloatingWhatsapp = () => {
+      if (updateScheduled) {
+        return;
+      }
+
+      updateScheduled = true;
+      window.requestAnimationFrame(() => {
+        updateScheduled = false;
+        const buttonBounds = floatingWhatsapp.getBoundingClientRect();
+        const overlaps = (target) => {
+          const targetBounds = target.getBoundingClientRect();
+          return buttonBounds.left < targetBounds.right
+            && buttonBounds.right > targetBounds.left
+            && buttonBounds.top < targetBounds.bottom
+            && buttonBounds.bottom > targetBounds.top;
+        };
+        const overlapsContent = (footerBottom && overlaps(footerBottom))
+          || (mobileViewport.matches && floatingOverlapTargets.some(overlaps));
+        floatingWhatsapp.classList.toggle("is-obscured", overlapsContent);
+      });
+    };
+
+    window.addEventListener("scroll", updateFloatingWhatsapp, { passive: true });
+    window.addEventListener("resize", updateFloatingWhatsapp);
+    updateFloatingWhatsapp();
+  }
+
   const form = document.querySelector("#support-form");
   const whatsappNumber = "919652289673";
 
   if (form) {
+    const emailLink = form.querySelector("#email-support");
+    const updateEmailLink = () => {
+      if (!emailLink) {
+        return;
+      }
+
+      const formData = new FormData(form);
+      const fieldValue = (name) => {
+        const value = formData.get(name);
+        return value === null ? "" : value.toString().trim();
+      };
+      const supportType = fieldValue("supportType");
+      const details = [
+        ["Name", fieldValue("name")],
+        ["Country / time zone", fieldValue("region")],
+        ["Support needed", supportType],
+        ["Cloud / tools", fieldValue("stack")],
+        ["Issue summary", fieldValue("issue")]
+      ]
+        .filter(([, value]) => value)
+        .map(([label, value]) => `${label}: ${value}`)
+        .join("\n");
+      const subject = supportType
+        ? `DevOps support request: ${supportType}`
+        : "DevOps support request";
+      emailLink.href = `mailto:hello@devopsping.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details)}`;
+    };
+
+    form.addEventListener("input", updateEmailLink);
+    form.addEventListener("change", updateEmailLink);
+    updateEmailLink();
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
