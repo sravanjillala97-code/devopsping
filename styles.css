@@ -131,8 +131,12 @@ h1 { max-width: 650px; margin: 21px 0 17px; font-size: clamp(38px, 4.25vw, 56px)
   .region-strip { gap: 13px 14px; }.region-item { font-size: 12px; }.region-item small { font-size: 10px; }
   .section { padding: 62px 0; }.service-grid { grid-template-columns: 1fr; }.service-card { min-height: 0; padding: 19px; }.service-card p { min-height: 0; }.service-card h3 { font-size: 16px; }.tool-categories { grid-template-columns: 1fr; }.tool-card-wide { grid-column: auto; }.tool-card { padding: 17px; }.tag-list span { font-size: 12px; }.steps { grid-template-columns: 1fr; }.step-card { min-height: 0; }.step-card p { max-width: 340px; }.faq-section { padding-top: 65px; }.faq-layout, .contact-layout { gap: 29px; }.request-form { padding: 19px; }.footer-main { grid-template-columns: 1fr 1fr; gap: 27px 15px; padding-top: 35px; }.footer-brand-block { grid-column: 1 / -1; }.footer-brand-block p { font-size: 13px; }.footer-label { font-size: 10px; }.footer-links a { font-size: 13px; }.footer-bottom { font-size: 10px; }.floating-label { font-size: 12px; }.floating-whatsapp { right: 16px; bottom: 16px; width: auto; height: 54px; min-height: 54px; max-width: calc(100vw - 32px); padding-inline: 13px; }.floating-whatsapp svg { width: 27px; height: 27px; }
 }
-.float-card-one { top: -18px; right: 0; }
+.float-card-one { top: -5px; right: 22px; }
 .float-card-two { bottom: -18px; }
+.hero-actions .button-green { flex-wrap: nowrap; gap: 6px; padding-inline: 14px; }
+.hero-actions .button-title, .hero-actions .button-detail { white-space: nowrap; }
+.hero-actions .button-detail { margin-left: 0; font-size: 12px; }
+.hero-actions .button-detail strong { padding-inline: 4px; font-size: 13px; }
 .contact-availability { display: flex; align-items: center; gap: 10px; margin: 25px 0; padding: 14px 16px; border: 1px solid rgba(56, 189, 248, .16); border-radius: 8px; color: #dce6f1; background: rgba(17, 27, 44, .66); font-size: 13px; }
 .contact-availability strong { font-weight: 600; }
 .form-email { display: block; margin-top: 12px; color: #a5ddf4; font-size: 12px; text-align: center; text-decoration: underline; text-underline-offset: 3px; }
@@ -140,8 +144,11 @@ h1 { max-width: 650px; margin: 21px 0 17px; font-size: clamp(38px, 4.25vw, 56px)
 .form-email strong { font-weight: 600; }
 .floating-whatsapp.is-obscured { visibility: hidden; opacity: 0; }
 
+@media (max-width: 1024px) {
+  .float-card-one { right: 0; }
+}
 @media (max-width: 960px) {
-  .float-card-one { top: -28px; }
+  .float-card-one { top: -28px; right: 0; }
   .float-card-two { bottom: -28px; }
 }
 @media (max-width: 760px) {
